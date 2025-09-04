@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The World of Skateboarding</title>
+    <style>
+        :root {
+            --primary: #ff5722;
+            --secondary: #2196f3;
+            --dark: #212121;
+            --light: #f5f5f5;
+            --accent: #ffc107;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        header {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://img.redbull.com/images/q_auto,f_auto/redbullcom/2020/6/12/ifyx6fmpehhidhhrjsxb/banzai-skateboarding-portugal');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+        
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(33, 33, 33, 0.9);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 20px 0;
+        }
+        
+        nav ul li {
+            margin: 0 15px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        section:nth-child(even) {
+            background-color: white;
+        }
+        
+        h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: var(--primary);
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary);
+        }
+        
+        h3 {
+            font-size: 1.8rem;
+            margin: 25px 0 15px;
+            color: var(--secondary);
+        }
+        
+        p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #e64a19;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .card-content {
+            padding: 20px;
+        }
+        
+        .card h3 {
+            margin-top: 0;
+        }
+        
+        .skater-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 15px;
+            display: block;
+            border: 5px solid var(--primary);
+        }
+        
+        .skateboard-diagram {
+            max-width: 100%;
+            margin: 30px auto;
+            display: block;
+        }
+        
+        .benefits-list {
+            list-style: none;
+        }
+        
+        .benefits-list li {
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .benefits-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+        }
+        
+        .social-links {
+            margin: 20px 0;
+        }
+        
+        .social-links a {
+            color: white;
+            margin: 0 10px;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--primary);
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar">
+        <ul>
+            <li><a href="#intro">Introduction</a></li>
+            <li><a href="#types">Types</a></li>
+            <li><a href="#skaters">Famous Skaters</a></li>
+            <li><a href="#equipment">Equipment</a></li>
+            <li><a href="#benefits">Benefits</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <h1>The World of Skateboarding</h1>
+        <p>Explore the culture, history, and excitement of skateboarding</p>
+        <a href="#intro" class="btn">Learn More</a>
+    </header>
+
+    <section id="intro">
+        <div class="container">
+            <h2>Introduction to Skateboarding</h2>
+            <div class="grid">
+                <div>
+                    <p>Skateboarding emerged in the late 1940s and early 1950s in California, where surfers sought an activity for days without waves. Early skateboards were rudimentary, often consisting of wooden boxes or planks with roller skate wheels attached.</p>
+                    <p>The first commercial skateboards appeared in 1959, but it was in the early 1960s that manufacturers like Makaha and Hobie began promoting skateboarding as "sidewalk surfing," an alternative to surfing. In 1963, Makaha formed the first professional skateboard team, and the inaugural skateboard competition was held in Hermosa, California.</p>
+                </div>
+                <div>
+                    <img src="https://cdn.mos.cms.futurecdn.net/v2/t:0,l:227,cw:944,ch:944,q:80,w:944/TKoD9mRSLosbRq5gFC8gPb.jpg" alt="Vintage skateboarding" style="width:100%; border-radius:10px;">
+                </div>
+            </div>
+            <p>A significant revival occurred in the early 1970s with the introduction of polyurethane wheels by Frank Nasworthy, branded as "Cadillac Wheels." These wheels offered better traction and performance, leading to a surge in skateboarding's popularity. The development of the kicktail by Larry Stevenson in 1969 further enhanced board control, enabling more complex tricks.</p>
+            <p>Despite periods of decline, skateboarding's popularity persisted, and by the 2000s, it had become a global phenomenon. In 2021, skateboarding made its Olympic debut at the Tokyo Games, marking a significant milestone in its acceptance as a mainstream sport.</p>
+        </div>
+    </section>
+
+    <section id="types">
+        <div class="container">
+            <h2>Types of Skateboarding</h2>
+            <div class="grid">
+                <div class="card">
+                    <img src="https://cms.skateboards.com/wp-content/uploads/2023/07/Finding-Your-Style-Exploring-Different-Skateboarding-Disciplines-for-Beginners-.jpg" alt="Street Skateboarding">
+                    <div class="card-content">
+                        <h3>Street Skateboarding</h3>
+                        <p>Street skateboarding utilizes urban environments, incorporating obstacles such as stairs, handrails, benches, and curbs. Skaters perform tricks like kickflips and grinds on these structures, transforming everyday cityscapes into skateable terrain.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://static01.nyt.com/images/2025/03/30/fashion/30TONY-HAWK-MISSION-01-bkjm/30TONY-HAWK-MISSION-01-bkjm-videoSixteenByNine3000.jpg" alt="Vert Skateboarding">
+                    <div class="card-content">
+                        <h3>Vert Skateboarding</h3>
+                        <p>Short for "vertical," vert skateboarding involves riding on ramps or half-pipes, transitioning from horizontal to vertical surfaces to perform aerial tricks. This style gained prominence in the 1970s with skaters riding emptied swimming pools.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://www.azcentral.com/gcdn/authoring/authoring-images/2024/08/28/NPPP/74984841007-020817-jup-clo-skateboard-1-1.JPG?crop=2399,1350,x0,y246&width=1600&height=800&format=pjpg&auto=webp" alt="Cruising">
+                    <div class="card-content">
+                        <h3>Cruising</h3>
+                        <p>Cruising emphasizes relaxed riding over long distances, often using longboards or cruisers equipped with softer wheels for a smoother experience. It's commonly used for transportation or leisurely rides through urban areas.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://www.snexplores.org/wp-content/uploads/2024/11/1440_skateboard_pumping_feat.jpg" alt="Park Skateboarding">
+                    <div class="card-content">
+                        <h3>Park Skateboarding</h3>
+                        <p>Park skateboarding takes place in skateparks designed with a mix of vert and street elements, including ramps, bowls, and rails. Skaters combine various tricks, utilizing the park's features to create fluid lines and sequences.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skaters">
+        <div class="container">
+            <h2>Famous Skaters</h2>
+            <div class="grid">
+                <div class="card">
+                    <img class="skater-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Tony_Hawk_2006.jpg/440px-Tony_Hawk_2006.jpg" alt="Tony Hawk">
+                    <div class="card-content">
+                        <h3>Tony Hawk</h3>
+                        <p>Often referred to as the "Birdman," Tony Hawk is a pioneer of modern vertical skateboarding. He turned professional at 14 and became widely recognized as the best competitive skateboarder by 16. Hawk is celebrated for completing the first documented "900" trick in 1999.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="skater-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Nyjah_Huston_2016.jpg/440px-Nyjah_Huston_2016.jpg" alt="Nyjah Huston">
+                    <div class="card-content">
+                        <h3>Nyjah Huston</h3>
+                        <p>One of the highest-paid skateboarders globally, Nyjah has secured multiple gold medals at the Street League Skateboarding (SLS) Super Crown World Championship and the X Games. In the 2024 Summer Olympics in Paris, Huston won a bronze medal in the men's street event.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="skater-img" src="https://assets.teenvogue.com/photos/5b0f1131fe370769f7ccbc40/16:9/w_2560%2Cc_limit/DSC05693_preview.jpeg" alt="Sky Brown">
+                    <div class="card-content">
+                        <h3>Sky Brown</h3>
+                        <p>A young prodigy who has taken the skateboarding world by storm, Sky Brown wants to make skateboarding accessible to girls around the world. Her talent and passion have inspired a new generation of young skateboarders.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="equipment">
+        <div class="container">
+            <h2>Skateboard Equipment</h2>
+            <img class="skateboard-diagram" src="https://www.surfertoday.com/images/stories/skateboard-anatomy.jpg" alt="Skateboard Diagram">
+            <div class="grid">
+                <div>
+                    <h3>Deck</h3>
+                    <p>The deck is the flat board where the rider stands. Typically constructed from seven layers of maple plywood, it provides the platform for maneuvering. The deck features a "nose" (front) and a "tail" (rear), often with upward curves known as kicktails, which facilitate tricks and turns.</p>
+                </div>
+                <div>
+                    <h3>Trucks</h3>
+                    <p>These metal T-shaped components attach the wheels to the deck and allow for turning. Each truck consists of several parts: baseplate, hanger, axle, kingpin, and bushings. Adjusting the tightness of the kingpin and selecting appropriate bushings can influence the skateboard's turning capabilities and stability.</p>
+                </div>
+                <div>
+                    <h3>Wheels</h3>
+                    <p>Made from polyurethane, skateboard wheels vary in size and hardness (durometer). Smaller, harder wheels are typically used for technical tricks, while larger, softer wheels are suited for cruising and rough surfaces.</p>
+                </div>
+                <div>
+                    <h3>Bearings</h3>
+                    <p>Inserted into each wheel, bearings allow for smooth rotation around the axle. They are usually rated by the ABEC scale, indicating their precision and efficiency.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="benefits">
+        <div class="container">
+            <h2>Benefits of Skateboarding</h2>
+            <div class="grid">
+                <div>
+                    <h3>Physical Benefits</h3>
+                    <ul class="benefits-list">
+                        <li>Cardiovascular Fitness: Burns 300-500 calories per hour</li>
+                        <li>Muscle Strength and Endurance: Engages core, legs, and upper body</li>
+                        <li>Balance and Coordination: Enhances stability and body control</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Mental Benefits</h3>
+                    <ul class="benefits-list">
+                        <li>Stress Relief: Acts as a form of mindfulness</li>
+                        <li>Confidence Building: Mastering new tricks boosts self-esteem</li>
+                        <li>Cognitive Development: Improves problem-solving skills</li>
+                    </ul>
+                </div>
+                <div>
+                    <img src="https://images.squarespace-cdn.com/content/v1/5ebecf15da3f1d1078d5a551/a758344f-65d4-4c40-aa86-fec5470e30bf/Canoga_Park_CA_kids.jpg" alt="Kids skateboarding" style="width:100%; border-radius:10px;">
+                </div>
+                <div>
+                    <h3>Social Benefits</h3>
+                    <ul class="benefits-list">
+                        <li>Community Engagement: Builds friendships and networks</li>
+                        <li>Inclusivity: Welcomes people of all backgrounds</li>
+                        <li>Mentorship: Creates supportive learning environments</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2>Conclusion</h2>
+            <p>From its humble beginnings as "sidewalk surfing" in California to its Olympic debut, skateboarding has evolved into a global cultural phenomenon. It continues to push boundaries, break stereotypes, and inspire generations of riders. Whether you're drawn to the technical precision of street skating, the adrenaline rush of vert, or the relaxed vibe of cruising, skateboarding offers something for everyone.</p>
+            <p>The sport's enduring appeal lies in its unique blend of athleticism, creativity, and community. As skateboarding continues to grow and evolve, it remains a powerful form of self-expression and a testament to human innovation and perseverance.</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 The World of Skateboarding</p>
+            <div class="social-links">
+                <a href="#">Instagram</a>
+                <a href="#">YouTube</a>
+                <a href="#">Twitter</a>
+            </div>
+            <p>Created with passion for skateboarders everywhere</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.style.padding = '5px 0';
+                navbar.style.backgroundColor = 'rgba(33, 33, 33, 0.95)';
+            } else {
+                navbar.style.padding = '20px 0';
+                navbar.style.backgroundColor = 'rgba(33, 33, 33, 0.9)';
+            }
+        });
+    </script>
+</body>
+</html>
